@@ -8,8 +8,8 @@ fn lint_config_default() {
     assert_eq!(config.min_severity, IssueSeverity::Info);
     assert_eq!(config.max_issues, 0);
     assert!(!config.strict_mode);
-    assert!(config.enabled_rules.is_empty());
-    assert!(config.disabled_rules.is_empty());
+    assert_eq!(config.enabled_rules.len(), 0);
+    assert_eq!(config.disabled_rules.len(), 0);
 }
 
 #[test]

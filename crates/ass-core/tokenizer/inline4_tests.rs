@@ -36,7 +36,7 @@ fn tokenizer_position_line_column_advancement() {
         }
     }
 
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
 }
 
 #[test]
@@ -86,12 +86,12 @@ fn tokenizer_all_error_recovery() {
     // Should handle errors gracefully
     match result {
         Ok(tokens) => {
-            assert!(!tokens.is_empty());
+            assert_ne!(tokens.len(), 0);
             // Should have collected some valid tokens before error
         }
         Err(_) => {
             // Error handling is acceptable
-            assert!(!tokenizer.issues().is_empty());
+            assert_ne!(tokenizer.issues().len(), 0);
         }
     }
 }
@@ -155,7 +155,7 @@ fn tokenizer_token_push_verification() {
     let tokens = tokenizer.tokenize_all().unwrap_or_default();
 
     // Verify tokens were actually pushed to the vector
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
 
     // Verify each token has valid content
     for token in &tokens {

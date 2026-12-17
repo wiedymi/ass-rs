@@ -8,13 +8,13 @@ fn test_utils_error_formatting() {
     let time_result = parse_ass_time("1:99:45.50");
     if let Err(error) = time_result {
         let error_string = error.to_string();
-        assert!(!error_string.is_empty());
+        assert_ne!(error_string.len(), 0);
         assert!(error_string.contains("Minutes") || error_string.contains("invalid"));
     }
 
     let color_result = parse_bgr_color("invalid");
     if let Err(error) = color_result {
         let error_string = error.to_string();
-        assert!(!error_string.is_empty());
+        assert_ne!(error_string.len(), 0);
     }
 }

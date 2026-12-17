@@ -83,7 +83,7 @@ mod tests {
         let text = "日本語字幕";
         let offsets = soft_wrap_offsets(text);
         // At least one break opportunity exists despite the absence of spaces.
-        assert!(!offsets.is_empty());
+        assert_ne!(offsets.len(), 0);
         // Every offset must fall on a UTF-8 character boundary.
         assert!(offsets.iter().all(|&o| text.is_char_boundary(o)));
     }
@@ -91,7 +91,7 @@ mod tests {
     #[test]
     fn no_soft_break_in_single_token() {
         // A single unbroken word offers no interior soft-wrap point.
-        assert!(soft_wrap_offsets("indivisible").is_empty());
+        assert_eq!(soft_wrap_offsets("indivisible").len(), 0);
     }
 
     #[test]

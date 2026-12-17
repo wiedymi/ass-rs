@@ -28,14 +28,14 @@ fn create_test_event(start: &'static str, end: &'static str) -> Event<'static> {
 fn no_overlaps_empty_list() {
     let events = vec![];
     let result = find_overlapping_events(&events).unwrap();
-    assert!(result.is_empty());
+    assert_eq!(result.len(), 0);
 }
 
 #[test]
 fn no_overlaps_single_event() {
     let events = vec![create_test_event("0:00:00.00", "0:00:05.00")];
     let result = find_overlapping_events(&events).unwrap();
-    assert!(result.is_empty());
+    assert_eq!(result.len(), 0);
 }
 
 #[test]
@@ -46,7 +46,7 @@ fn no_overlaps_sequential_events() {
         create_test_event("0:00:10.00", "0:00:15.00"),
     ];
     let result = find_overlapping_events(&events).unwrap();
-    assert!(result.is_empty());
+    assert_eq!(result.len(), 0);
 }
 
 #[test]
@@ -95,7 +95,7 @@ fn find_overlapping_event_refs_test() {
 fn find_overlapping_event_refs_empty() {
     let event_refs: Vec<&Event> = vec![];
     let result = find_overlapping_event_refs(&event_refs).unwrap();
-    assert!(result.is_empty());
+    assert_eq!(result.len(), 0);
 }
 
 #[test]
@@ -103,7 +103,7 @@ fn find_overlapping_event_refs_single() {
     let event1 = create_test_event("0:00:00.00", "0:00:05.00");
     let event_refs = vec![&event1];
     let result = find_overlapping_event_refs(&event_refs).unwrap();
-    assert!(result.is_empty());
+    assert_eq!(result.len(), 0);
 }
 
 #[test]
@@ -123,7 +123,7 @@ fn test_adjacent_events_no_overlap() {
         create_test_event("0:00:05.00", "0:00:10.00"),
     ];
     let result = find_overlapping_events(&events).unwrap();
-    assert!(result.is_empty());
+    assert_eq!(result.len(), 0);
 }
 
 #[test]

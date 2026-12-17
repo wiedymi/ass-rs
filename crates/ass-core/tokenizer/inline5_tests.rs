@@ -12,7 +12,7 @@ fn tokenizer_context_based_token_creation() {
         // Verify each token was created with proper context
         assert!(token.line >= 1);
         assert!(token.column >= 1);
-        assert!(!token.span.is_empty());
+        assert_ne!(token.span.len(), 0);
 
         token_count += 1;
         if token_count > 15 {

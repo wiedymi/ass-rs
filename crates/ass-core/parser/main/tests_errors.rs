@@ -62,7 +62,7 @@ fn parser_find_section_end_at_exact_boundary() {
     let content = "[Script Info]\nTitle: Test\n[V4+ Styles]";
     let parser = Parser::new(content);
     let script = parser.parse();
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -103,7 +103,7 @@ fn parser_section_with_trailing_characters() {
     let parser = Parser::new(content);
     let script = parser.parse();
     // Should parse successfully - trailing text after ] is ignored
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
     // Should not generate unknown section errors
     let has_unknown_error = script
         .issues()
@@ -167,5 +167,5 @@ fn parser_version_detection_edge_cases() {
     let parser = Parser::new(content);
     let script = parser.parse();
     // Should handle malformed script type gracefully
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }

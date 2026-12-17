@@ -40,7 +40,7 @@ fn test_comprehensive_spec_coverage() {
 
     // Verify events parsing - should include all event types
     if let Some(Section::Events(events)) = script.find_section(SectionType::Events) {
-        assert!(!events.is_empty());
+        assert_ne!(events.len(), 0);
 
         // Count different event types
         let dialogue_count = events
@@ -83,8 +83,8 @@ fn test_comprehensive_spec_coverage() {
         assert_eq!(fonts.len(), 2);
         assert_eq!(fonts[0].filename, "CustomFont.ttf");
         assert_eq!(fonts[1].filename, "AnotherFont.otf");
-        assert!(!fonts[0].data_lines.is_empty());
-        assert!(!fonts[1].data_lines.is_empty());
+        assert_ne!(fonts[0].data_lines.len(), 0);
+        assert_ne!(fonts[1].data_lines.len(), 0);
     } else {
         panic!("Fonts section should be present");
     }
@@ -94,8 +94,8 @@ fn test_comprehensive_spec_coverage() {
         assert_eq!(graphics.len(), 2);
         assert_eq!(graphics[0].filename, "background.png");
         assert_eq!(graphics[1].filename, "overlay.jpg");
-        assert!(!graphics[0].data_lines.is_empty());
-        assert!(!graphics[1].data_lines.is_empty());
+        assert_ne!(graphics[0].data_lines.len(), 0);
+        assert_ne!(graphics[1].data_lines.len(), 0);
     } else {
         panic!("Graphics section should be present");
     }
@@ -152,5 +152,5 @@ fn test_comprehensive_analysis() {
 
     // Verify style analysis
     let resolved_styles = analysis.resolved_styles();
-    assert!(!resolved_styles.is_empty());
+    assert_ne!(resolved_styles.len(), 0);
 }

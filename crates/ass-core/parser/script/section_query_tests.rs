@@ -54,7 +54,7 @@ fn test_section_boundaries() {
     let boundaries = script.section_boundaries();
 
     // Should have boundaries for all parsed sections
-    assert!(!boundaries.is_empty());
+    assert_ne!(boundaries.len(), 0);
 
     // Verify each boundary
     for (section_type, range) in &boundaries {

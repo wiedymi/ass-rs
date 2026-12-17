@@ -20,7 +20,7 @@ Movie: 0,0:00:00.00,10:00:00.00,Default,,0,0,0,,Very long duration
     let script = Script::parse(boundary_cases).expect("Script parsing should work");
 
     // Should handle boundary values gracefully
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 
     // Should not crash on extreme values
     let _has_sections = !script.sections().is_empty();
@@ -46,7 +46,7 @@ Comment: 0,0:00:08.00,0:00:10.00,Default,,0,0,0,,Final comment
     let script = Script::parse(mixed_events).expect("Script parsing should work");
 
     // Should handle mixed event types in chronological order
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 
     // Should parse all events without critical errors
     let critical_errors = script

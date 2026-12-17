@@ -10,7 +10,7 @@ fn test_parser_with_empty_input() {
     assert!(script.is_ok());
 
     let script = script.unwrap();
-    assert!(script.sections().is_empty());
+    assert_eq!(script.sections().len(), 0);
 }
 
 #[test]
@@ -63,7 +63,7 @@ fn test_parser_with_extremely_long_lines() {
 
     let script = script.unwrap();
     // Should handle long lines without crashing
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -75,7 +75,7 @@ fn test_parser_with_mixed_line_endings() {
     assert!(script.is_ok());
 
     let script = script.unwrap();
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -95,5 +95,5 @@ fn test_parser_memory_efficiency() {
 
     let script = script.unwrap();
     // Should handle reasonable amounts of repetitive content
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }

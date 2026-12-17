@@ -21,7 +21,7 @@ fn test_tokenizer_context_edge_transitions() {
     }
 
     // Should handle malformed delimiters without panicking
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
 }
 
 /// Test tokenizer field value context handling edge cases
@@ -81,7 +81,7 @@ fn test_delimiter_type_edge_cases() {
     }
 
     // Should recognize various delimiter types
-    assert!(!delimiter_types.is_empty());
+    assert_ne!(delimiter_types.len(), 0);
 }
 
 /// Test token context transition exhaustively

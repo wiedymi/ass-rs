@@ -42,7 +42,7 @@ fn bom_with_various_content() {
         let mut tokenizer = AssTokenizer::new(content);
         assert_eq!(tokenizer.position(), 3); // After BOM
         let tokens = tokenizer.tokenize_all().unwrap();
-        assert!(!tokens.is_empty());
+        assert_ne!(tokens.len(), 0);
     }
 }
 

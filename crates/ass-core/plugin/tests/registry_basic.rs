@@ -8,8 +8,8 @@ use alloc::boxed::Box;
 fn extension_registry_new() {
     let registry = ExtensionRegistry::new();
     assert_eq!(registry.extension_count(), 0);
-    assert!(registry.tag_handler_names().is_empty());
-    assert!(registry.section_processor_names().is_empty());
+    assert_eq!(registry.tag_handler_names().len(), 0);
+    assert_eq!(registry.section_processor_names().len(), 0);
 }
 
 #[test]

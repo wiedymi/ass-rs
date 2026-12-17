@@ -41,7 +41,7 @@ fn parser_content_after_eof() {
     let content = "[Script Info]\nTitle: Test";
     let parser = Parser::new(content);
     let script = parser.parse();
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
     assert!(
         script.issues().is_empty()
             || script
@@ -56,7 +56,7 @@ fn parser_multiple_consecutive_section_headers() {
     let content = "[Script Info]\n[V4+ Styles]\n[Events]\nFormat: Text\nDialogue: Test";
     let parser = Parser::new(content);
     let script = parser.parse();
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -78,7 +78,7 @@ fn parser_skip_to_next_section_no_advance_protection() {
     let parser = Parser::new(content);
     let script = parser.parse();
     // Should not hang and should produce some result
-    assert!(!script.issues().is_empty());
+    assert_ne!(script.issues().len(), 0);
 }
 
 #[test]

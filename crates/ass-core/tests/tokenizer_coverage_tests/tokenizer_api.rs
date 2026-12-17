@@ -66,7 +66,7 @@ fn test_tokenizer_issues_collection() {
     let tokenizer = AssTokenizer::new(input);
 
     // Should start with no issues
-    assert!(tokenizer.issues().is_empty());
+    assert_eq!(tokenizer.issues().len(), 0);
 }
 
 #[test]
@@ -85,11 +85,11 @@ fn test_tokenize_all_method() {
     let mut tokenizer = AssTokenizer::new(input);
 
     let tokens = tokenizer.tokenize_all().unwrap();
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
 
     // All tokens should have valid spans
     for token in &tokens {
-        assert!(!token.span.is_empty());
+        assert_ne!(token.span.len(), 0);
     }
 }
 

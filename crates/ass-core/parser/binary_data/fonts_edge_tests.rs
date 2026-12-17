@@ -23,7 +23,7 @@ fn fonts_parser_malformed_entry_no_colon() {
 
     if let Section::Fonts(fonts) = section {
         // Should skip malformed entries without colon
-        assert!(fonts.is_empty());
+        assert_eq!(fonts.len(), 0);
     } else {
         panic!("Expected Fonts section");
     }

@@ -9,7 +9,7 @@ fn fonts_parser_empty_section() {
     let (section, _, _) = FontsParser::parse(source, 0, 1);
 
     if let Section::Fonts(fonts) = section {
-        assert!(fonts.is_empty());
+        assert_eq!(fonts.len(), 0);
     } else {
         panic!("Expected Fonts section");
     }
@@ -119,7 +119,7 @@ fn fonts_parser_no_data_lines() {
     if let Section::Fonts(fonts) = section {
         assert_eq!(fonts.len(), 1);
         assert_eq!(fonts[0].filename, "empty.ttf");
-        assert!(fonts[0].data_lines.is_empty());
+        assert_eq!(fonts[0].data_lines.len(), 0);
     } else {
         panic!("Expected Fonts section");
     }

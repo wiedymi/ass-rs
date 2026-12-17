@@ -23,7 +23,7 @@ fn graphics_parser_malformed_entry_no_colon() {
 
     if let Section::Graphics(graphics) = section {
         // Should skip malformed entries without colon
-        assert!(graphics.is_empty());
+        assert_eq!(graphics.len(), 0);
     } else {
         panic!("Expected Graphics section");
     }

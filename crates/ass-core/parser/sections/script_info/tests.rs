@@ -13,7 +13,7 @@ fn parse_empty_section() {
 
     let (section, version, ..) = result.unwrap();
     if let Section::ScriptInfo(info) = section {
-        assert!(info.fields.is_empty());
+        assert_eq!(info.fields.len(), 0);
         assert_eq!(info.span.start, 0);
         assert_eq!(info.span.end, 0);
     } else {

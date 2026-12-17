@@ -26,7 +26,7 @@ fn feed_chunk_complete_lines() {
     let chunk = b"[Script Info]\nTitle: Test\n";
     let result = parser.feed_chunk(chunk);
     assert!(result.is_ok());
-    assert!(parser.buffer.is_empty());
+    assert_eq!(parser.buffer.len(), 0);
 }
 
 #[test]
@@ -41,7 +41,7 @@ fn feed_chunk_partial_lines() {
     // Complete the partial line
     let chunk2 = b"Test\n";
     parser.feed_chunk(chunk2).unwrap();
-    assert!(parser.buffer.is_empty());
+    assert_eq!(parser.buffer.len(), 0);
 }
 
 #[test]
@@ -56,7 +56,7 @@ fn feed_chunk_multiple_calls() {
     parser.feed_chunk(chunk2).unwrap();
     parser.feed_chunk(chunk3).unwrap();
 
-    assert!(parser.buffer.is_empty());
+    assert_eq!(parser.buffer.len(), 0);
 }
 
 #[test]
@@ -65,15 +65,15 @@ fn feed_chunk_different_line_endings() {
 
     // Unix line endings
     parser.feed_chunk(b"Line1\nLine2\n").unwrap();
-    assert!(parser.buffer.is_empty());
+    assert_eq!(parser.buffer.len(), 0);
 
     // Windows line endings
     parser.feed_chunk(b"Line3\r\nLine4\r\n").unwrap();
-    assert!(parser.buffer.is_empty());
+    assert_eq!(parser.buffer.len(), 0);
 
     // Mac line endings
     parser.feed_chunk(b"Line5\rLine6\r").unwrap();
-    assert!(parser.buffer.is_empty());
+    assert_eq!(parser.buffer.len(), 0);
 }
 
 #[test]
@@ -81,7 +81,7 @@ fn feed_chunk_whitespace_only() {
     let mut parser = StreamingParser::new();
     let result = parser.feed_chunk(b"   \n\t\n  \n");
     assert!(result.is_ok());
-    assert!(parser.buffer.is_empty());
+    assert_eq!(parser.buffer.len(), 0);
 }
 
 #[test]
@@ -90,7 +90,7 @@ fn feed_chunk_unicode_content() {
     let unicode_content = "[Script Info]\nTitle: Unicode Test 测试 🎬\n";
     let result = parser.feed_chunk(unicode_content.as_bytes());
     assert!(result.is_ok());
-    assert!(parser.buffer.is_empty());
+    assert_eq!(parser.buffer.len(), 0);
 }
 
 #[test]
@@ -109,5 +109,5 @@ fn streaming_large_chunk_comprehensive() {
 
     let result = parser.feed_chunk(large_content.as_bytes());
     assert!(result.is_ok());
-    assert!(parser.buffer.is_empty());
+    assert_eq!(parser.buffer.len(), 0);
 }

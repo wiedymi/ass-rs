@@ -20,7 +20,7 @@ Comment: 0,0:00:05.00,0:00:10.00,Default,Speaker,0,0,0,,This is a comment
     let script = Script::parse(multiple_formats).expect("Script parsing should work");
 
     // Should handle multiple format lines (probably uses the last one)
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 /// Test empty events section
@@ -40,7 +40,7 @@ Style: Default,Arial,20,&Hffffff
     let script = Script::parse(empty_section).expect("Script parsing should work");
 
     // Should handle empty events section
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 /// Test events section with only comments and whitespace
@@ -63,7 +63,7 @@ Style: Default,Arial,20,&Hffffff
     let script = Script::parse(only_comments).expect("Script parsing should work");
 
     // Should handle section with only comments
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 /// Test event lines with unusual spacing and formatting
@@ -82,5 +82,5 @@ Comment:0,0:00:20.00,0:00:25.00,Default,Minimal spacing
     let script = Script::parse(spacing_variations).expect("Script parsing should work");
 
     // Should handle various spacing patterns
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }

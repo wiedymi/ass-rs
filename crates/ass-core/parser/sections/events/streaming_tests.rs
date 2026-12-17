@@ -13,7 +13,7 @@ fn parse_empty_section() {
 
     let (section, ..) = result.unwrap();
     if let Section::Events(events) = section {
-        assert!(events.is_empty());
+        assert_eq!(events.len(), 0);
     } else {
         panic!("Expected Events section");
     }

@@ -29,7 +29,7 @@ Command: 0,0:00:25.00,0:00:30.00,Default,,0,0,0,,some_command
     let script = Script::parse(script_all_events).expect("Script parsing should work");
 
     // Should successfully parse all event types
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 
     // Should not have critical errors for valid event types
     let critical_errors = script
@@ -61,7 +61,7 @@ Comment: 0,0:00:05.00,0:00:10.00,Default,,0,0,0,
     let script = Script::parse(script_no_text).expect("Script parsing should work");
 
     // Should parse successfully even without Text field in Format
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 
     // May have warnings or handle gracefully
     let _has_text_field_issues = script
@@ -92,7 +92,7 @@ Sound: 0
     let script = Script::parse(script_few_fields).expect("Script parsing should work");
 
     // Should handle lines with too few fields
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 
     // Should have warnings about field count mismatches
     let field_warnings = script.issues().iter().any(|issue| {
@@ -124,7 +124,7 @@ Comment: 0,0:00:05.00,0:00:10.00,Extra,Field,Values,Here
     let script = Script::parse(script_missing_fields).expect("Script parsing should work");
 
     // Should handle missing format fields gracefully
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 
     // Parser should handle when trying to access fields not in Format
     let _has_missing_field_issues = script

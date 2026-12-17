@@ -16,7 +16,7 @@ PlayResY: 1080";
 
     let script = result.unwrap();
     // Should have parsed Script Info section successfully
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -30,7 +30,7 @@ Style: Default,Arial,16,&H00ffffff,&H000000ff,&H00000000,&H80000000,0,0,0,0,100,
     assert!(result.is_ok());
 
     let script = result.unwrap();
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -44,7 +44,7 @@ Style: Default,Arial,16,16777215,255,0,0,0,0,1,0,0,2,10,10,10,0,1";
     assert!(result.is_ok());
 
     let script = result.unwrap();
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -58,7 +58,7 @@ Dialogue: 0,0:00:00.00,0:00:05.00,Default,,0,0,0,,Hello World";
     assert!(result.is_ok());
 
     let script = result.unwrap();
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -97,7 +97,7 @@ fn test_empty_section_content() {
 
     let script = result.unwrap();
     // Should handle empty sections gracefully
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]

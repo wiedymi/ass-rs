@@ -54,7 +54,7 @@ fn test_tokenizer_issue_collection_comprehensive() {
     let mut tokenizer = AssTokenizer::new("test content with potential issues");
 
     // Initial state should have no issues
-    assert!(tokenizer.issues().is_empty());
+    assert_eq!(tokenizer.issues().len(), 0);
 
     // Process tokens
     let _tokens = tokenizer.tokenize_all().unwrap();
@@ -64,7 +64,7 @@ fn test_tokenizer_issue_collection_comprehensive() {
 
     // Test that reset clears issues
     tokenizer.reset();
-    assert!(tokenizer.issues().is_empty());
+    assert_eq!(tokenizer.issues().len(), 0);
     assert_eq!(tokenizer.position(), 0);
     assert_eq!(tokenizer.line(), 1);
     assert_eq!(tokenizer.column(), 1);
@@ -93,7 +93,7 @@ fn test_tokenizer_reset_comprehensive() {
     assert_eq!(tokenizer.position(), 3); // Should skip BOM again
     assert_eq!(tokenizer.line(), 1);
     assert_eq!(tokenizer.column(), 1);
-    assert!(tokenizer.issues().is_empty());
+    assert_eq!(tokenizer.issues().len(), 0);
 }
 
 /// Test tokenizer with content that could cause position stagnation

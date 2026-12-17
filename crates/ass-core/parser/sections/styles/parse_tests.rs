@@ -11,7 +11,7 @@ fn parse_empty_section() {
     assert!(result.is_ok());
     let (section, ..) = result.unwrap();
     if let Section::Styles(styles) = section {
-        assert!(styles.is_empty());
+        assert_eq!(styles.len(), 0);
     } else {
         panic!("Expected Styles section");
     }

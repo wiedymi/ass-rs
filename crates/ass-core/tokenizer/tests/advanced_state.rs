@@ -93,11 +93,11 @@ fn tokenizer_issue_collection_edge_cases() {
     let mut tokenizer = AssTokenizer::new("valid content");
 
     // Initially no issues
-    assert!(tokenizer.issues().is_empty());
+    assert_eq!(tokenizer.issues().len(), 0);
 
     // After tokenizing valid content, still no issues
     let _tokens = tokenizer.tokenize_all().unwrap();
-    assert!(tokenizer.issues().is_empty());
+    assert_eq!(tokenizer.issues().len(), 0);
 }
 
 #[test]
@@ -125,7 +125,7 @@ fn tokenizer_whitespace_skipping_behavior() {
     let tokens = tokenizer.tokenize_all().unwrap();
 
     // Should skip leading whitespace but preserve structure
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
 
     // Find first override or section token
     let has_override = tokens

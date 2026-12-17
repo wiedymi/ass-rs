@@ -82,7 +82,7 @@ fn tokenizer_issue_collection_access() {
     let mut tokenizer = AssTokenizer::new("valid content");
 
     // Initially no issues
-    assert!(tokenizer.issues().is_empty());
+    assert_eq!(tokenizer.issues().len(), 0);
 
     // After tokenizing
     let _tokens = tokenizer.tokenize_all().unwrap();
@@ -90,7 +90,7 @@ fn tokenizer_issue_collection_access() {
 
     // Reset should clear issues
     tokenizer.reset();
-    assert!(tokenizer.issues().is_empty());
+    assert_eq!(tokenizer.issues().len(), 0);
 }
 
 #[test]
@@ -120,7 +120,7 @@ fn tokenizer_mixed_context_characters() {
     let tokens = tokenizer.tokenize_all().unwrap();
 
     // Should handle mixed contexts without errors
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
 
     // Should have text tokens at minimum
     assert!(tokens.iter().any(|t| t.token_type == TokenType::Text));

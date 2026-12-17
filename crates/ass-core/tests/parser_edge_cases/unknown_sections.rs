@@ -124,5 +124,5 @@ Dialogue: 0:00:00.00,0:00:05.00,Default,Test
     let script = Script::parse(empty_content).expect("Script parsing should work");
 
     // Should parse successfully even with empty sections
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }

@@ -89,7 +89,7 @@ Style: *BaseStyle,Child2,Times,18,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,
     // Check BaseStyle has no parent
     let base_info = inheritance_info.get("BaseStyle").unwrap();
     assert!(base_info.is_root());
-    assert!(base_info.parents.is_empty());
+    assert_eq!(base_info.parents.len(), 0);
 
     // Check Child1 has BaseStyle as parent
     let child1_info = inheritance_info.get("Child1").unwrap();

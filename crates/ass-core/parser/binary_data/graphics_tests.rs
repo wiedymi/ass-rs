@@ -9,7 +9,7 @@ fn graphics_parser_empty_section() {
     let (section, _, _) = GraphicsParser::parse(source, 0, 1);
 
     if let Section::Graphics(graphics) = section {
-        assert!(graphics.is_empty());
+        assert_eq!(graphics.len(), 0);
     } else {
         panic!("Expected Graphics section");
     }
@@ -121,7 +121,7 @@ fn graphics_parser_no_data_lines() {
     if let Section::Graphics(graphics) = section {
         assert_eq!(graphics.len(), 1);
         assert_eq!(graphics[0].filename, "empty.png");
-        assert!(graphics[0].data_lines.is_empty());
+        assert_eq!(graphics[0].data_lines.len(), 0);
     } else {
         panic!("Expected Graphics section");
     }

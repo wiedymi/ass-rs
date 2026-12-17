@@ -25,7 +25,7 @@ fn tokenizer_malformed_unicode() {
     let mut tokenizer = AssTokenizer::new(unicode_content);
 
     let tokens = tokenizer.tokenize_all().unwrap();
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
 }
 
 #[test]
@@ -49,7 +49,7 @@ fn tokenizer_very_long_tokens() {
     let mut tokenizer = AssTokenizer::new(&content);
 
     let tokens = tokenizer.tokenize_all().unwrap();
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
 
     // Should handle long content without issues
     assert!(tokens.iter().any(|t| t.token_type == TokenType::Text));
@@ -62,7 +62,7 @@ fn tokenizer_nested_context_handling() {
     let mut tokenizer = AssTokenizer::new(content);
 
     let tokens = tokenizer.tokenize_all().unwrap();
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
 
     // Should handle nested contexts without infinite loops
     assert!(tokens.iter().any(|t| {

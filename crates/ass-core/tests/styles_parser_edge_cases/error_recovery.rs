@@ -42,7 +42,7 @@ Style: Default,Arial,20
     let script_ws = Script::parse(ending_whitespace).expect("Script parsing should work");
 
     // Should handle trailing whitespace
-    assert!(!script_ws.sections().is_empty());
+    assert_ne!(script_ws.sections().len(), 0);
 }
 
 /// Test empty styles section
@@ -59,7 +59,7 @@ Dialogue: 0:00:00.00,0:00:05.00,Default,Test
     let script = Script::parse(empty_section).expect("Script parsing should work");
 
     // Should handle empty styles section
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 /// Test styles section with only comments
@@ -79,5 +79,5 @@ Dialogue: 0:00:00.00,0:00:05.00,Default,Test
     let script = Script::parse(only_comments).expect("Script parsing should work");
 
     // Should handle section with only comments
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }

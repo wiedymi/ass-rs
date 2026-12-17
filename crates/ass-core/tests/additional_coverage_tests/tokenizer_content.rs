@@ -57,7 +57,7 @@ fn test_tokenizer_unicode_handling() {
     let tokens = tokenizer.tokenize_all().unwrap();
 
     // Should handle Unicode characters in text content
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
     assert!(tokens.iter().any(|t| t.token_type == TokenType::Text));
 
     // Check that positions advance correctly with multibyte characters
@@ -111,7 +111,7 @@ fn test_tokenizer_large_input_handling() {
     // Should handle large inputs without stack overflow
     match result {
         Ok(tokens) => {
-            assert!(!tokens.is_empty());
+            assert_ne!(tokens.len(), 0);
             // Verify we got reasonable token count
             assert!(tokens.len() > 100);
         }

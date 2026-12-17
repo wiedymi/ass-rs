@@ -20,7 +20,7 @@ fn partial_line_handling() {
     // Complete the line
     let chunk2 = b"Info]\n";
     parser.feed_chunk(chunk2).unwrap();
-    assert!(parser.buffer.is_empty());
+    assert_eq!(parser.buffer.len(), 0);
 }
 
 #[test]
@@ -42,11 +42,11 @@ fn reset_functionality() {
 
     // Add some content
     parser.feed_chunk(b"[Script Info]\nTitle: ").unwrap();
-    assert!(!parser.buffer.is_empty());
+    assert_ne!(parser.buffer.len(), 0);
 
     // Reset should clear everything
     parser.reset();
-    assert!(parser.buffer.is_empty());
+    assert_eq!(parser.buffer.len(), 0);
     assert_eq!(parser.sections.len(), 0);
 }
 
@@ -60,12 +60,12 @@ fn feed_chunk_edge_cases() {
 
     // Just newline
     parser.feed_chunk(b"\n").unwrap();
-    assert!(parser.buffer.is_empty());
+    assert_eq!(parser.buffer.len(), 0);
 
     // Empty line
     parser.reset();
     parser.feed_chunk(b"\n").unwrap();
-    assert!(parser.buffer.is_empty());
+    assert_eq!(parser.buffer.len(), 0);
 }
 
 #[cfg(feature = "benches")]

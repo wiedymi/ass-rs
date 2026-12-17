@@ -53,7 +53,7 @@ fn tokenizer_all_error_propagation() {
     let mut tokenizer = AssTokenizer::new(source);
 
     let tokens = tokenizer.tokenize_all().unwrap();
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
 }
 
 #[test]
