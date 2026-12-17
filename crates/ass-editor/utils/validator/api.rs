@@ -82,18 +82,16 @@ impl LazyValidator {
 
     /// Check if cached result can be used
     fn should_use_cache(&self, content_hash: u64) -> bool {
-        if self.cached_result.is_none() || self.content_hash != content_hash {
-            return false;
-        }
+        let fresh = self.cached_result.is_some() && self.content_hash == content_hash;
 
         #[cfg(feature = "std")]
         {
             if let Some(last_validation) = self.last_validation {
-                return last_validation.elapsed() < self.config.min_validation_interval;
+                return fresh && last_validation.elapsed() < self.config.min_validation_interval;
             }
         }
 
-        true
+        fresh
     }
 
     /// Calculate hash of content for cache invalidation

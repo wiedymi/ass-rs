@@ -29,10 +29,9 @@ impl<'a> EventsParser<'a> {
             (EventType::Sound, data)
         } else if let Some(data) = line.strip_prefix("Movie:") {
             (EventType::Movie, data)
-        } else if let Some(data) = line.strip_prefix("Command:") {
-            (EventType::Command, data)
         } else {
-            return None;
+            let data = line.strip_prefix("Command:")?;
+            (EventType::Command, data)
         };
 
         self.parse_event_data(event_type, data.trim(), line_start)
