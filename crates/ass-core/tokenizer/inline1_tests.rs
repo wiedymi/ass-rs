@@ -79,7 +79,7 @@ fn tokenize_newline_types() {
 fn tokenize_comment_semicolon() {
     let mut tokenizer = AssTokenizer::new("; This is a comment");
     let tokens = tokenizer.tokenize_all().unwrap();
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
     assert_eq!(tokens[0].token_type, TokenType::Comment);
 }
 
@@ -87,7 +87,7 @@ fn tokenize_comment_semicolon() {
 fn tokenize_comment_exclamation() {
     let mut tokenizer = AssTokenizer::new("!: This is a comment");
     let tokens = tokenizer.tokenize_all().unwrap();
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
     assert_eq!(tokens[0].token_type, TokenType::Comment);
 }
 

@@ -82,13 +82,13 @@ fn test_error_handling_details() {
     // Test that errors contain useful information
     let color_error = parse_bgr_color("invalid").unwrap_err();
     let error_message = color_error.to_string();
-    assert!(!error_message.is_empty());
+    assert_ne!(error_message.len(), 0);
 
     // For UU data, use something that's definitely invalid
     let uu_result = decode_uu_data(std::iter::once("\x7F\x7F\x7F"));
     if let Err(uu_error) = uu_result {
         let uu_error_message = uu_error.to_string();
-        assert!(!uu_error_message.is_empty());
+        assert_ne!(uu_error_message.len(), 0);
         // Verify error type if it fails
         assert!(matches!(uu_error, CoreError::Parse(_)));
     }

@@ -21,7 +21,7 @@ Dialogue: 0:00:00.00,0:00:05.00,Default,Test
     let script = Script::parse(script_no_format).expect("Script parsing should work");
 
     // Should parse successfully even without explicit Format line
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 
     // May have warnings about missing format but should still process styles
     let _has_format_warnings = script.issues().iter().any(|issue| {
@@ -46,7 +46,7 @@ Dialogue: 0:00:00.00,0:00:05.00,Default,Test
     let script = Script::parse(script_v4).expect("Script parsing should work");
 
     // Should parse V4 styles successfully
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 /// Test Style line with wrong number of fields (L130-L141)
@@ -86,7 +86,7 @@ Dialogue: 0:00:00.00,0:00:05.00,Default,Test
     let script_many = Script::parse(script_too_many).expect("Script parsing should work");
 
     // Should handle extra fields gracefully
-    assert!(!script_many.sections().is_empty());
+    assert_ne!(script_many.sections().len(), 0);
 }
 
 /// Test missing fields in Format line (L143-L149)
@@ -105,7 +105,7 @@ Dialogue: 0:00:00.00,0:00:05.00,Default,Test
     let script = Script::parse(script_missing_fields).expect("Script parsing should work");
 
     // Should handle missing format fields gracefully
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 
     // Parser should handle when trying to access fields not in Format
     let _has_missing_field_issues = script
@@ -131,7 +131,7 @@ Dialogue: 0:00:00.00,0:00:05.00,Default,Test
     let script = Script::parse(empty_format).expect("Script parsing should work");
 
     // Should handle empty format gracefully
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 
     // Test Format line with only spaces
     let spaces_format = r"
@@ -145,7 +145,7 @@ Dialogue: 0:00:00.00,0:00:05.00,Default,Test
 ";
 
     let script_spaces = Script::parse(spaces_format).expect("Script parsing should work");
-    assert!(!script_spaces.sections().is_empty());
+    assert_ne!(script_spaces.sections().len(), 0);
 }
 
 /// Test multiple Format lines in same section
@@ -165,5 +165,5 @@ Dialogue: 0:00:00.00,0:00:05.00,Default,Test
     let script = Script::parse(multiple_formats).expect("Script parsing should work");
 
     // Should handle multiple format lines (probably uses the last one)
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }

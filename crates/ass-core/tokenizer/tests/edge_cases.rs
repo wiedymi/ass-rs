@@ -33,7 +33,7 @@ fn field_value_context() {
 fn malformed_section_header() {
     let mut tokenizer = AssTokenizer::new("[Unclosed section header");
     let tokens = tokenizer.tokenize_all().unwrap();
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
     // Should still tokenize something rather than panic
 }
 
@@ -41,7 +41,7 @@ fn malformed_section_header() {
 fn malformed_style_override() {
     let mut tokenizer = AssTokenizer::new("{\\unclosed override");
     let tokens = tokenizer.tokenize_all().unwrap();
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
     // Should still tokenize something rather than panic
 }
 
@@ -109,7 +109,7 @@ fn whitespace_variations() {
     for input in &inputs {
         let mut tokenizer = AssTokenizer::new(input);
         let tokens = tokenizer.tokenize_all().unwrap();
-        assert!(!tokens.is_empty());
+        assert_ne!(tokens.len(), 0);
     }
 }
 
@@ -117,7 +117,7 @@ fn whitespace_variations() {
 fn control_characters() {
     let mut tokenizer = AssTokenizer::new("text\x00\x01\x02control");
     let tokens = tokenizer.tokenize_all().unwrap();
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
     // Should handle control characters without panic
 }
 

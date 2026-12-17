@@ -14,7 +14,7 @@ fn test_empty_script_handling() {
     let empty_script = "";
     let script = Script::parse(empty_script).expect("Should handle empty script");
 
-    assert!(script.sections().is_empty());
+    assert_eq!(script.sections().len(), 0);
 }
 
 #[test]

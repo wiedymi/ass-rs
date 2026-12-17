@@ -59,7 +59,7 @@ fn issues_collection() {
     let _tokens = tokenizer.tokenize_all().unwrap();
 
     // Initially no issues
-    assert!(tokenizer.issues().is_empty());
+    assert_eq!(tokenizer.issues().len(), 0);
 }
 
 #[test]
@@ -68,7 +68,7 @@ fn context_transitions() {
 
     // Should handle all context transitions properly
     let tokens = tokenizer.tokenize_all().unwrap();
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
 
     // Verify we can tokenize various contexts without panicking
     for token in &tokens {
@@ -129,7 +129,7 @@ fn line_column_tracking() {
 fn tokenize_all_empty() {
     let mut tokenizer = AssTokenizer::new("");
     let tokens = tokenizer.tokenize_all().unwrap();
-    assert!(tokens.is_empty());
+    assert_eq!(tokens.len(), 0);
 }
 
 #[test]

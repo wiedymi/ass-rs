@@ -54,5 +54,5 @@ fn test_bom_handling_with_utf8_bom() {
 
     // Should handle UTF-8 BOM gracefully
     // Script should parse successfully with BOM
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }

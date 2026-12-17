@@ -45,7 +45,7 @@ Dialogue: 0,0:00:00.00,0:00:05.00,Default,Test
     let script_ws = Script::parse(ending_whitespace).expect("Script parsing should work");
 
     // Should handle trailing whitespace
-    assert!(!script_ws.sections().is_empty());
+    assert_ne!(script_ws.sections().len(), 0);
 }
 
 /// Test malformed event lines
@@ -66,7 +66,7 @@ InvalidType: 0,0:00:00.00,0:00:05.00,Default,This is not a valid event type
     let script = Script::parse(malformed_events).expect("Script parsing should work");
 
     // Should handle malformed lines gracefully
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 
     // May have warnings or errors for malformed content
     let _has_malformed_issues = script
@@ -94,7 +94,7 @@ Dialogue: 0,0:00:35.00,0:00:40.00,Default,,0,0,0,,Text with {override tags} and 
     let script = Script::parse(special_chars).expect("Script parsing should work");
 
     // Should handle special characters and formatting
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 
     // Should not have critical errors for special characters
     let critical_errors = script

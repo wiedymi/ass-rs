@@ -140,7 +140,7 @@ fn decode_uu_data_error_conditions() {
     // Test with only invalid lines
     let invalid_lines = ["invalid", "also invalid", "still invalid"];
     let result = decode_uu_data(invalid_lines.iter().copied()).unwrap();
-    assert!(result.is_empty());
+    assert_eq!(result.len(), 0);
 
     // Test with malformed length indicators
     let malformed_length = ["\x7F!!!!"]; // Length > 45

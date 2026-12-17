@@ -107,7 +107,7 @@ fn error_display_consistency() {
 
     for error in errors {
         let display_str = format!("{error}");
-        assert!(!display_str.is_empty());
+        assert_ne!(display_str.len(), 0);
         assert!(display_str.contains("test"));
     }
 

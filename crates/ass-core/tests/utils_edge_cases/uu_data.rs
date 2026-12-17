@@ -42,7 +42,7 @@ fn test_decode_uu_data_malformed_input() {
     let result = decode_uu_data(empty);
     // Empty input returns empty result, not an error
     assert!(result.is_ok());
-    assert!(result.unwrap().is_empty());
+    assert_eq!(result.unwrap().len(), 0);
 
     // Test with only length character
     let only_length = "M";

@@ -23,9 +23,9 @@ Dialogue: 0:00:00.00,0:00:05.00,Test";
         .unwrap();
 
     // Verify delta contains the changes
-    assert!(!delta.modified.is_empty());
-    assert!(delta.added.is_empty());
-    assert!(delta.removed.is_empty());
+    assert_ne!(delta.modified.len(), 0);
+    assert_eq!(delta.added.len(), 0);
+    assert_eq!(delta.removed.len(), 0);
 }
 
 #[test]
@@ -48,5 +48,5 @@ Dialogue: 0:00:00.00,0:00:05.00,First";
         .unwrap();
 
     // The Events section should be marked as modified
-    assert!(!delta.modified.is_empty());
+    assert_ne!(delta.modified.len(), 0);
 }

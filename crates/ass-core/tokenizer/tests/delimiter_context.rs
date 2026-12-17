@@ -74,7 +74,7 @@ fn consecutive_delimiters() {
     }
 
     // Should handle each delimiter appropriately
-    assert!(!tokens.is_empty());
+    assert_ne!(tokens.len(), 0);
     assert!(tokens.iter().any(|t| t.token_type == TokenType::Comma));
 }
 

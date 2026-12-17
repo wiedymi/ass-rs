@@ -81,7 +81,7 @@ fn font_decode_data_empty_lines() {
         span: Span::new(0, 0, 0, 0),
     };
     let decoded = font.decode_data().unwrap();
-    assert!(decoded.is_empty());
+    assert_eq!(decoded.len(), 0);
 }
 
 #[test]
@@ -92,7 +92,7 @@ fn font_decode_data_whitespace_lines() {
         span: Span::new(0, 0, 0, 0),
     };
     let decoded = font.decode_data().unwrap();
-    assert!(decoded.is_empty());
+    assert_eq!(decoded.len(), 0);
 }
 
 #[test]

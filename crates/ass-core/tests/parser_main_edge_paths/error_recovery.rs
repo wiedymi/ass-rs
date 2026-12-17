@@ -45,7 +45,7 @@ fn test_unclosed_section_header() {
     match result {
         Ok(script) => {
             // Should have error issues
-            assert!(!script.issues().is_empty());
+            assert_ne!(script.issues().len(), 0);
         }
         Err(e) => {
             // Should be a parse error about unclosed header
@@ -73,7 +73,7 @@ Dialogue: Malformed dialogue line";
 
     if let Ok(script) = result {
         // Should have multiple parsing issues
-        assert!(!script.issues().is_empty());
+        assert_ne!(script.issues().len(), 0);
     } else {
         // Severe malformation might cause parse failure
     }

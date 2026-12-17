@@ -43,7 +43,7 @@ fn test_position_and_line_tracking() {
 
     let script = result.unwrap();
     // Parser should track positions correctly through the file
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]

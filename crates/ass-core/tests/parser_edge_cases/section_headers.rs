@@ -32,7 +32,7 @@ Dialogue: 0:00:00.00,0:00:05.00,Default,Test
         .any(|issue| { matches!(issue.category, IssueCategory::Structure) }));
 
     // Should still parse the valid sections
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 /// Test `ExpectedSectionHeader` error (L131-L133)
@@ -89,7 +89,7 @@ fn test_empty_section_name() {
     let script = Script::parse(empty_section).expect("Script parsing should work");
 
     // Should have some kind of issue (error or warning) for empty section name
-    assert!(!script.issues().is_empty());
+    assert_ne!(script.issues().len(), 0);
 }
 
 /// Test section name with only whitespace
@@ -100,5 +100,5 @@ fn test_whitespace_only_section_name() {
     let script = Script::parse(whitespace_section).expect("Script parsing should work");
 
     // Should have some kind of issue (error or warning) for whitespace-only section name
-    assert!(!script.issues().is_empty());
+    assert_ne!(script.issues().len(), 0);
 }

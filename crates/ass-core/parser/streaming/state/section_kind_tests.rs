@@ -48,7 +48,7 @@ fn section_kind_all_variants() {
 
     for &kind in &kinds {
         let debug_str = format!("{kind:?}");
-        assert!(!debug_str.is_empty());
+        assert_ne!(debug_str.len(), 0);
 
         // Test Copy trait
         let copied = kind;

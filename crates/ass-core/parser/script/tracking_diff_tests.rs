@@ -31,7 +31,7 @@ fn test_change_tracking_add_field() {
         // Check change was recorded
         assert_eq!(script.change_count(), 1);
         let changes = script.changes();
-        assert!(!changes.is_empty());
+        assert_ne!(changes.len(), 0);
     }
 }
 
@@ -92,7 +92,7 @@ fn test_clear_changes() {
     // Clear changes
     script.clear_changes();
     assert_eq!(script.change_count(), 0);
-    assert!(script.changes().is_empty());
+    assert_eq!(script.changes().len(), 0);
 
     // Tracking should still be enabled
     assert!(script.is_change_tracking_enabled());
@@ -112,7 +112,7 @@ fn test_changes_not_recorded_when_disabled() {
 
     // No changes should be recorded
     assert_eq!(script.change_count(), 0);
-    assert!(script.changes().is_empty());
+    assert_eq!(script.changes().len(), 0);
 }
 
 #[test]
@@ -127,7 +127,7 @@ fn test_script_diff_sections() {
     let changes = script2.diff(&script1);
 
     // Should show that styles section was added
-    assert!(!changes.is_empty());
+    assert_ne!(changes.len(), 0);
 
     let has_section_add = changes
         .iter()
@@ -160,7 +160,7 @@ fn test_script_diff_modified_content() {
     let changes = script1.diff(&script2);
 
     // Should detect that the section content is different
-    assert!(!changes.is_empty());
+    assert_ne!(changes.len(), 0);
 
     // Should have both removed and added changes for the modified section
     let has_removed = changes

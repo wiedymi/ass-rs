@@ -22,7 +22,7 @@ fn test_parser_with_unicode_edge_cases() {
     assert!(script.is_ok());
 
     let script = script.unwrap();
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -51,13 +51,13 @@ fn test_parser_error_recovery() {
     let script = script.unwrap();
 
     // Should still parse valid parts
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 
     // Should have parsing issues for invalid parts
-    assert!(!script.issues().is_empty());
+    assert_ne!(script.issues().len(), 0);
 
     // Should have parsed at least some sections
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -99,5 +99,5 @@ fn test_parser_with_binary_data() {
     let script = script.unwrap();
 
     // Should handle binary data gracefully (likely with replacement characters)
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }

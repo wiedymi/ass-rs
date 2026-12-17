@@ -76,7 +76,7 @@ fn parser_whitespace_handling() {
     let content = "   \n\n  [Script Info]  \n  Title: Test  \n\n   ";
     let parser = Parser::new(content);
     let script = parser.parse();
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -86,7 +86,7 @@ fn parser_invalid_bom_warning() {
     let parser = Parser::new(content);
     let script = parser.parse();
     // Should parse successfully
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -94,7 +94,7 @@ fn parser_v4_styles_section() {
     let content = "[V4 Styles]\nFormat: Name, Fontname\nStyle: Default,Arial";
     let parser = Parser::new(content);
     let script = parser.parse();
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -128,7 +128,7 @@ fn parser_at_next_section_edge_cases() {
     let parser = Parser::new(content);
     let script = parser.parse();
     // Should handle gracefully
-    assert!(!script.issues().is_empty());
+    assert_ne!(script.issues().len(), 0);
 }
 
 #[test]
@@ -136,7 +136,7 @@ fn parser_at_next_section_with_closing_bracket() {
     let content = "[Script Info]\nTitle: Test\n[V4+ Styles]\nFormat: Name";
     let parser = Parser::new(content);
     let script = parser.parse();
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -144,7 +144,7 @@ fn parser_skip_line_edge_cases() {
     let content = "[Script Info]\n\n\n\nTitle: Test\n";
     let parser = Parser::new(content);
     let script = parser.parse();
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -153,7 +153,7 @@ fn parser_mixed_comment_styles() {
         "; Comment style 1\n!: Comment style 2\n; Another comment\n[Script Info]\nTitle: Test";
     let parser = Parser::new(content);
     let script = parser.parse();
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]
@@ -161,5 +161,5 @@ fn parser_section_header_with_extra_brackets() {
     let content = "[Script Info]]\nTitle: Test";
     let parser = Parser::new(content);
     let script = parser.parse();
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }

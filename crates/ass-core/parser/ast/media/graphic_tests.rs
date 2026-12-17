@@ -58,8 +58,8 @@ fn empty_data_lines() {
         span: Span::new(0, 0, 0, 0),
     };
 
-    assert!(font.data_lines.is_empty());
-    assert!(graphic.data_lines.is_empty());
+    assert_eq!(font.data_lines.len(), 0);
+    assert_eq!(graphic.data_lines.len(), 0);
 }
 
 #[test]
@@ -82,7 +82,7 @@ fn graphic_decode_data_empty_lines() {
         span: Span::new(0, 0, 0, 0),
     };
     let decoded = graphic.decode_data().unwrap();
-    assert!(decoded.is_empty());
+    assert_eq!(decoded.len(), 0);
 }
 
 #[test]

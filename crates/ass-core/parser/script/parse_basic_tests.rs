@@ -149,7 +149,7 @@ fn parse_multiple_script_info_sections() {
     let content = "[Script Info]\nTitle: First\n\n[Script Info]\nTitle: Second";
     let script = Script::parse(content).unwrap();
     // Should handle multiple Script Info sections
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 #[test]

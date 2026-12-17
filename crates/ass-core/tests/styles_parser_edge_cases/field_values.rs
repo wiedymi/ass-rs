@@ -25,7 +25,7 @@ Dialogue: 0:00:00.00,0:00:05.00,Default,Test
     let script = Script::parse(special_chars).expect("Script parsing should work");
 
     // Should handle special characters in style names
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 
     // Should not have critical errors
     let _has_critical_errors = script
@@ -53,7 +53,7 @@ Dialogue: 0:00:00.00,0:00:05.00,Default,Test
     let script = Script::parse(spacing_variations).expect("Script parsing should work");
 
     // Should handle various spacing patterns
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 }
 
 /// Test boundary conditions for field parsing
@@ -74,7 +74,7 @@ Dialogue: 0:00:00.00,0:00:05.00,Default,Test
     let script = Script::parse(boundary_cases).expect("Script parsing should work");
 
     // Should handle boundary values (minimum, maximum, negative)
-    assert!(!script.sections().is_empty());
+    assert_ne!(script.sections().len(), 0);
 
     // Should not crash on extreme values
     let _has_sections = !script.sections().is_empty();

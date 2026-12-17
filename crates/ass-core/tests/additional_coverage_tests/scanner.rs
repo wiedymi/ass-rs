@@ -49,11 +49,11 @@ fn test_issue_collector_comprehensive() {
     let mut collector = IssueCollector::new();
 
     // Initially empty
-    assert!(collector.issues().is_empty());
+    assert_eq!(collector.issues().len(), 0);
 
     // Clear should work on empty collector
     collector.clear();
-    assert!(collector.issues().is_empty());
+    assert_eq!(collector.issues().len(), 0);
 
     // Test that collector doesn't panic on repeated operations
     for _i in 0..10 {

@@ -23,7 +23,7 @@ fn finish_with_buffered_content() {
 
     // Feed content without final newline
     parser.feed_chunk(b"[Script Info]\nTitle: Test").unwrap();
-    assert!(!parser.buffer.is_empty());
+    assert_ne!(parser.buffer.len(), 0);
 
     let result = parser.finish();
     assert!(result.is_ok());
